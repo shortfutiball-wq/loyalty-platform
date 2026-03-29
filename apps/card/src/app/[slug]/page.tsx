@@ -1,6 +1,9 @@
 import { notFound } from 'next/navigation'
-import { db, merchants } from '@loyalty/db'
+import { db, merchants, programs, cards } from '@loyalty/db'
 import { eq } from 'drizzle-orm'
+import { cookies } from 'next/headers'
+import { PhoneForm } from '@/components/phone-form'
+import { CardView } from '@/components/card-view'
 
 export const dynamic = 'force-dynamic'
 
@@ -29,14 +32,36 @@ export default async function CardPage({ params }: Props) {
     )
   }
 
+  const cookieStore = await cookies()
+  const cardId = cookieStore.get('card_id')?.value
+
+  if (cardId) {
+    const card = await db
+      .select()
+      .from(cards)
+      .where(eq(cards.id, cardId))
+      .then((r) => r[0])
+
+    const program = card
+      ? await db
+          .select()
+          .from(programs)
+          .where(eq(programs.merchantId, merchant.id))
+          .then((r) => r[0])
+      : null
+
+    if (card && program) {
+      return <CardView card={card} merchant={merchant} program={program} slug={slug} />
+    }
+  }
+
   return (
-    <main
-      className="flex min-h-screen flex-col items-center justify-center p-8"
-      style={{ backgroundColor: merchant.primaryColor }}
-    >
-      <h1 className="text-2xl font-bold text-white">{merchant.name}</h1>
-      <p className="mt-2 text-white/70">Programme de fidélité</p>
-      <p className="mt-8 text-sm text-white/50">Inscription en cours de développement…</p>
-    </main>
+    <div style={{ backgroundColor: merchant.primaryColor + '22', minHeight: '100vh' }}>
+      <PhoneForm
+        slug={slug}
+        primaryColor={merchant.primaryColor}
+        merchantName={merchant.name}
+      />
+    </div>
   )
 }
