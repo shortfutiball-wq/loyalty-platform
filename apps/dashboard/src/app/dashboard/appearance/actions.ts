@@ -19,6 +19,7 @@ async function getMerchant() {
 }
 
 export async function updateAppearance(
+  _prev: unknown,
   formData: FormData
 ): Promise<{ error?: string }> {
   const merchant = await getMerchant()

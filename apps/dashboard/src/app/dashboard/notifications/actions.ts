@@ -6,6 +6,7 @@ import { auth } from '@clerk/nextjs/server'
 import { sendToAll, sendToInactive } from '@/lib/webpush'
 
 export async function sendNotification(
+  _prev: unknown,
   formData: FormData
 ): Promise<{ result?: string; error?: string }> {
   const { userId } = await auth()

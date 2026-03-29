@@ -18,6 +18,7 @@ async function getMerchantId(): Promise<string> {
 }
 
 export async function upsertProgram(
+  _prev: unknown,
   formData: FormData
 ): Promise<{ error?: string }> {
   const merchantId = await getMerchantId()
@@ -57,6 +58,7 @@ export async function upsertProgram(
 }
 
 export async function addReward(
+  _prev: unknown,
   formData: FormData
 ): Promise<{ error?: string }> {
   const merchantId = await getMerchantId()

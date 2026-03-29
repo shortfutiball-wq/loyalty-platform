@@ -1,5 +1,7 @@
 'use client'
 
+export const dynamic = 'force-dynamic'
+
 import { useActionState } from 'react'
 import { sendNotification } from './actions'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
